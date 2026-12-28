@@ -53,7 +53,7 @@ nav [aria-current]{color:var(--pri);background:var(--soft);font-weight:700}
 .hero{display:flex;align-items:center;gap:6px;background:var(--pri);color:var(--on);border-radius:calc(var(--r) + 6px);padding:18px 10px 18px 18px;margin-bottom:14px}
 .hero>div{flex:1}.hero h1{font-size:23px}.hero .btn{background:var(--acc);color:#2B1C00;width:auto}
 .hero .ml{color:inherit;opacity:.9}
-.kili{width:96px;flex:none}.kili svg{display:block;width:100%}
+.kili{width:96px;flex:none}.top>.kili{flex:none}.kili svg{display:block;width:100%}
 .talking .jaw{animation:jaw .24s infinite alternate}
 @keyframes jaw{to{transform:rotate(16deg)}}.jaw{transform-origin:70px 52px}
 .task{display:flex;align-items:center;gap:10px;padding:6px 0}.task>span{flex:1}.done{color:var(--pri);font-weight:700}
@@ -115,7 +115,7 @@ function earn(coins,stars,kind,n=1){const p=P(),d=today();p.coins+=coins;p.stars
  p.log[dkey()]=(p.log[dkey()]||0)+Math.max(1,coins);
  if(p.last!==dkey()){p.streak=p.last===dkey(-1)?p.streak+1:1;p.last=dkey()}save()}
 const ready=()=>{const d=today();return d.talk>=1&&d.word>=5&&d.game>=1};
-let tt;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+let tt;function toast(s,ms=3200){const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
 
 /* ---------- voice ---------- */
 let utter;
@@ -128,17 +128,25 @@ function hush(){utter=null;window.speechSynthesis&&speechSynthesis.cancel();docu
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
 const MICTIP='Mic not working? Tap the text box and use the 🎤 on your iPhone keyboard.';
 /* Safari sometimes never reports the end of a recording, so a timer always finishes it. */
-function listen(onText,onState,secs=12){
+const session=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
+function listen(onText,onState,secs=15){
  if(rec){rec.finish();return}
- if(!SR){toast(MICTIP);return}
- hush();let r,txt='',over=false;try{r=new SR()}catch(e){toast(MICTIP);return}
- r.lang=(P()||{}).accent||'en-IN';r.interimResults=true;r.continuous=false;
- const finish=(quiet)=>{if(over)return;over=true;clearTimeout(tm);rec=null;try{r.abort()}catch(e){}onState(false);if(quiet)return;txt.trim()?onText(txt.trim(),true):toast('I did not hear anything. '+MICTIP)};
+ if(!SR){toast(MICTIP,7000);return}
+ const busy=window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending);hush();session('play-and-record');
+ let r,txt='',over=false,tries=0,why='',grace;
+ const finish=quiet=>{if(over)return;over=true;clearTimeout(tm);clearTimeout(grace);rec=null;try{r&&r.abort()}catch(e){}session('auto');onState(false);if(quiet)return;
+  if(txt.trim())return onText(txt.trim(),true);
+  toast(why==='not-allowed'||why==='service-not-allowed'?'🎤 അനുവാദമില്ല. iPhone Settings → General → Keyboard → Enable Dictation ഓൺ ചെയ്യൂ; Safari-യിൽ മൈക്ക് Allow ചെയ്യൂ. ['+why+']':'ശബ്ദം കിട്ടിയില്ല. താഴെ എഴുതുന്ന കള്ളിയിൽ തൊട്ട്, iPhone കീബോർഡിലെ 🎤 അമർത്തി പറയൂ. ['+(why||'silent')+']',8000)};
  const tm=setTimeout(()=>finish(),secs*1000);rec={finish};
- r.onresult=e=>{txt=[...e.results].map(x=>x[0].transcript).join(' ');if(!over)onText(txt,false);if(e.results[e.results.length-1].isFinal)finish()};
- r.onerror=e=>{if(over)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){finish(true);toast('Please allow the microphone. '+MICTIP)}else if(!txt&&e.error!=='no-speech'){finish(true);toast(MICTIP)}else finish()};
- r.onend=()=>finish();
- try{r.start();onState(true)}catch(e){finish(true);toast(MICTIP)}}
+ /* iPhone sometimes ends at once with nothing: try again once, with US English and continuous listening. */
+ const ended=()=>{if(over)return;clearTimeout(grace);grace=setTimeout(()=>{if(over)return;if(!txt&&tries<2&&!/not-allowed/.test(why))begin();else finish()},500)};
+ function begin(){if(over)return;const me=r=new SR(),retry=tries++>0;
+  r.lang=retry?'en-US':(P()||{}).accent||'en-IN';r.interimResults=true;r.continuous=retry;
+  r.onresult=e=>{if(over||me!==r)return;clearTimeout(grace);txt=[...e.results].map(x=>x[0].transcript).join(' ');onText(txt,false);if(e.results[e.results.length-1].isFinal&&txt.trim())finish()};
+  r.onerror=e=>{if(over||me!==r)return;why=e.error||'error';if(/not-allowed/.test(why))finish();else ended()};
+  r.onend=()=>{if(me===r)ended()};
+  try{r.start()}catch(e){why=e.name;finish()}}
+ onState(true);busy?setTimeout(begin,350):begin()}
 
 /* ---------- offline conversation engine ---------- */
 const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9'\- ]+/g,' ').replace(/\s+/g,' ').trim();
@@ -273,7 +281,7 @@ talk(v){go('talk',{t:TALKS.find(t=>t.id===v),i:0,hist:[],words:0,help:0,slip:[],
 rep(){speak(S.t.turns[Math.min(S.i,S.t.turns.length-1)].q)},slow(){speak(S.t.turns[Math.min(S.i,S.t.turns.length-1)].q,true)},
 hint(){if(S.over)return;S.help++;note('💡 <span class="ml">'+S.t.turns[S.i].h+'</span>')},
 samp(){if(S.over)return;S.help++;const s=S.t.turns[S.i].s;note('✍️ '+s.map(esc).join('<br>✍️ '));speak(s[0])},
-mic(v,b){const here=S;listen((t,fin)=>{if(S!==here)return;$('#in').value=t;if(fin)answer(t)},on=>b.classList.toggle('on',on))},
+mic(v,b){const here=S;listen((t,fin)=>{if(S!==here)return;$('#in').value=t;if(fin)answer(t)},on=>{b.classList.toggle('on',on);$('#in').placeholder=on?'Listening… speak now':'Speak or type'})},
 tr(v,b){const p=b.parentNode.querySelector('.ml');p.hidden=!p.hidden},
 ws(){speak(S.q[S.i].w+'. '+S.q[S.i].ex)},wo(){S.open=true;V.words();speak(S.q[S.i].ex)},
 wr(v){const w=S.q[S.i],p=P(),s=p.srs[w.w]||{b:0};s.b=+v?Math.min(5,s.b+1):0;s.d=dkey(GAP[s.b]);p.srs[w.w]=s;earn(2,0,'word');S.i++;S.open=false;V.words()},
