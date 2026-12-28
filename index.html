@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SpeakUp</title>
+<meta name="description" content="Practise English with Malayalam help, online or offline.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SpeakUp">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A7A55">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+:root{--bg:#E6F3EB;--card:#fff;--ink:#12352B;--mut:#4F6B62;--line:#C9DFD3;--pri:#0A7A55;--on:#fff;--soft:#D3EBDD;--acc:#FFB21A;--hot:#C93527;--r:20px;--f:ui-rounded,"SF Pro Rounded",system-ui,"Malayalam Sangam MN",Manjari,sans-serif}
+[data-m=a]{--bg:#EBEEF4;--ink:#18233A;--mut:#55617A;--line:#CDD5E3;--pri:#27457F;--soft:#DBE3F2;--acc:#D9982B;--r:10px;--f:system-ui,-apple-system,"Malayalam Sangam MN",Manjari,sans-serif}
+@media(prefers-color-scheme:dark){
+:root{--bg:#0C1F19;--card:#153029;--ink:#E6F3EC;--mut:#9DBBAF;--line:#28493F;--pri:#4CC795;--on:#06231A;--soft:#1D4237;--hot:#FF8A7A}
+[data-m=a]{--bg:#10151F;--card:#1A2231;--ink:#E7ECF5;--mut:#9CA9C0;--line:#2E3A50;--pri:#8FB0EE;--on:#0D1930;--soft:#25324A}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1{font-size:27px;line-height:1.2;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:19px;margin:28px 0 10px;font-weight:750}
+p{margin:0 0 10px}
+.ml{color:var(--mut);font-size:15px;line-height:1.6}
+#app{max-width:620px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 100px)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);display:flex;justify-content:center;z-index:5}
+nav button{flex:1;max-width:120px;background:none;border:0;padding:5px 0;font-size:12px;color:var(--mut);border-radius:12px;min-height:50px}
+nav b{display:block;font-size:21px;line-height:1.25;font-weight:400}
+nav [aria-current]{color:var(--pri);background:var(--soft);font-weight:700}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top>div{flex:1;min-width:0}
+.back{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:22px;flex:none}
+.purse{display:flex;gap:12px;font-weight:700;white-space:nowrap}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.btn{display:block;width:100%;min-height:50px;padding:11px 18px;border:0;border-radius:var(--r);background:var(--pri);color:var(--on);font-weight:700;margin-top:10px}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.item{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--card);border:0;border-radius:var(--r);padding:13px 14px;margin-bottom:9px;min-height:66px}
+.item>i{font-style:normal;font-size:27px;width:38px;text-align:center;flex:none}
+.item>span{flex:1;min-width:0}.item b{display:block;line-height:1.3}.item small{display:block;color:var(--mut);font-size:14px;line-height:1.5}
+.item em{font-style:normal;color:var(--mut);white-space:nowrap;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;min-height:44px}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--on);font-weight:700}
+.bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.bar>i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .4s}
+.hero{display:flex;align-items:center;gap:6px;background:var(--pri);color:var(--on);border-radius:calc(var(--r) + 6px);padding:18px 10px 18px 18px;margin-bottom:14px}
+.hero>div{flex:1}.hero h1{font-size:23px}.hero .btn{background:var(--acc);color:#2B1C00;width:auto}
+.hero .ml{color:inherit;opacity:.9}
+.kili{width:96px;flex:none}.kili svg{display:block;width:100%}
+.talking .jaw{animation:jaw .24s infinite alternate}
+@keyframes jaw{to{transform:rotate(16deg)}}.jaw{transform-origin:70px 52px}
+.task{display:flex;align-items:center;gap:10px;padding:6px 0}.task>span{flex:1}.done{color:var(--pri);font-weight:700}
+#log{padding-bottom:calc(200px + env(safe-area-inset-bottom))}
+.msg{max-width:86%;padding:11px 15px;border-radius:18px;margin-bottom:9px;width:fit-content}
+.msg.k{background:var(--card);border-bottom-left-radius:4px}.msg.u{background:var(--pri);color:var(--on);margin-left:auto;border-bottom-right-radius:4px}
+.msg.n{background:none;border:1.5px dashed var(--mut);max-width:100%;width:100%;font-size:16px}
+.msg .ml{margin:4px 0 0}
+.link{background:none;border:0;color:var(--pri);padding:8px 10px 8px 0;font-size:15px;font-weight:700;min-height:40px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:6}
+.dock>div{max-width:620px;margin:0 auto;padding:9px 12px calc(env(safe-area-inset-bottom) + 10px)}
+.tools{display:flex;gap:6px;margin-bottom:8px}.tools button{flex:1;background:var(--soft);border:0;border-radius:12px;font-size:13px;min-height:44px;padding:4px 2px;line-height:1.25}
+.say{display:flex;gap:8px}
+input[type=text],select{width:100%;min-width:0;min-height:50px;font-size:17px;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 14px}
+.mic{width:56px;height:50px;border:0;border-radius:14px;background:var(--acc);color:#2B1C00;font-size:23px;flex:none}
+.mic.on{background:var(--hot);animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.6}}
+.send{background:var(--pri);color:var(--on)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:13px 16px;margin-bottom:9px;min-height:54px}
+.opt.ok{border-color:var(--pri);background:var(--soft)}.opt.no{border-color:var(--hot)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid .opt{margin:0;padding:10px;text-align:center;min-height:64px;overflow-wrap:anywhere}.opt.sel{border-color:var(--acc);background:var(--soft)}.gone{visibility:hidden}
+.big{font-size:27px;font-weight:800;line-height:1.3;margin:6px 0}
+.mid{text-align:center}
+.slot{min-height:64px;border-bottom:2px solid var(--line);margin-bottom:14px;padding-bottom:8px}
+.keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.keys button{width:42px;height:46px;border:0;border-radius:10px;background:var(--card);font-weight:700;padding:0}.keys button:disabled{opacity:.3}
+.wheel{width:260px;height:260px;border-radius:50%;margin:14px auto;position:relative;transition:transform 3.4s cubic-bezier(.12,.7,.1,1);border:6px solid var(--card)}
+.wheel span{position:absolute;left:50%;top:50%;width:70px;margin:-14px -35px;text-align:center;font-weight:800;color:#1C1C1C}
+.pin{font-size:26px;line-height:1;margin-bottom:-14px;position:relative;z-index:1}
+.av{font-size:34px;border:2px solid var(--line);background:var(--card);border-radius:var(--r);min-height:84px;padding:6px}.av small{display:block;font-size:13px}.av.on{border-color:var(--pri);background:var(--soft)}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.badge{text-align:center;font-size:13px;line-height:1.3}.badge i{font-style:normal;font-size:32px;display:block}.badge.off{opacity:.38;filter:grayscale(1)}
+.week{display:flex;gap:6px;align-items:flex-end;height:96px}.week div{flex:1;text-align:center;font-size:13px}.week i{display:block;background:var(--acc);border-radius:6px 6px 0 0;margin-bottom:4px;min-height:3px}
+#toast{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 12px);max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+label{display:block;margin:12px 0 5px;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main><div id="dock"></div><nav id="nav" aria-label="Main"></nav><div id="toast" role="status"></div>
+<script src="content.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const LV=['A1','A2','B1','B2'];
+const dkey=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- saved progress (this phone only) ---------- */
+const KEY='speakup1'; let DB={v:1,cur:null,ps:[]};
+const validP=p=>p&&typeof p==='object'&&typeof p.id==='string'&&typeof p.name==='string'&&LV.includes(p.level)&&['t','a'].includes(p.mode);
+const newP=(name,mode)=>({id:'p'+Date.now()+(Math.random()*1e4|0),name,mode,level:'A1',av:'🦜',own:['🦜'],coins:0,stars:0,streak:0,last:'',day:{},done:{},srs:{},err:{},ok:{},log:{},games:0,accent:'en-IN'});
+const fix=p=>{const b=newP(p.name.slice(0,20),p.mode);for(const k in b)if(typeof p[k]===typeof b[k]&&Array.isArray(p[k])===Array.isArray(b[k])&&p[k]!==null)b[k]=p[k];if(!AV.some(a=>a[0]===b.av))b.av='🦜';return b};
+const AV=[['🦜',0],['🐘',60],['🐯',100],['🦚',150],['🐬',200],['🦊',250],['🚀',350],['👑',500]];
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.ps)){DB={v:1,cur:d.cur,ps:d.ps.filter(validP).map(fix)}}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('Progress could not be saved on this phone.')}}
+const P=()=>DB.ps.find(p=>p.id===DB.cur);
+function today(){const p=P();if(p.day.d!==dkey())p.day={d:dkey(),talk:0,word:0,game:0,spun:false};return p.day}
+function earn(coins,stars,kind,n=1){const p=P(),d=today();p.coins+=coins;p.stars+=stars;if(kind)d[kind]+=n;
+ p.log[dkey()]=(p.log[dkey()]||0)+Math.max(1,coins);
+ if(p.last!==dkey()){p.streak=p.last===dkey(-1)?p.streak+1:1;p.last=dkey()}save()}
+const ready=()=>{const d=today();return d.talk>=1&&d.word>=5&&d.game>=1};
+let tt;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+
+/* ---------- voice ---------- */
+let utter;
+function speak(text,slow,then){const S=window.speechSynthesis;if(!S){then&&then();return}
+ S.cancel();const u=utter=new SpeechSynthesisUtterance(text),a=(P()||{}).accent||'en-IN',v=S.getVoices();
+ u.lang=a;const vs=v.filter(x=>x.lang.replace('_','-')===a);const vo=vs.find(x=>x.localService)||vs[0]||v.find(x=>/^en/.test(x.lang)&&x.localService);if(vo){u.voice=vo;u.lang=vo.lang}
+ u.rate=slow?.55:.92;const off=()=>{if(utter===u){document.body.classList.remove('talking');then&&then()}};
+ u.onstart=()=>document.body.classList.add('talking');u.onend=u.onerror=off;S.speak(u)}
+function hush(){utter=null;window.speechSynthesis&&speechSynthesis.cancel();document.body.classList.remove('talking')}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+const MICTIP='Mic not working? Tap the text box and use the 🎤 on your iPhone keyboard.';
+/* Safari sometimes never reports the end of a recording, so a timer always finishes it. */
+function listen(onText,onState,secs=12){
+ if(rec){rec.finish();return}
+ if(!SR){toast(MICTIP);return}
+ hush();let r,txt='',over=false;try{r=new SR()}catch(e){toast(MICTIP);return}
+ r.lang=(P()||{}).accent||'en-IN';r.interimResults=true;r.continuous=false;
+ const finish=(quiet)=>{if(over)return;over=true;clearTimeout(tm);rec=null;try{r.abort()}catch(e){}onState(false);if(quiet)return;txt.trim()?onText(txt.trim(),true):toast('I did not hear anything. '+MICTIP)};
+ const tm=setTimeout(()=>finish(),secs*1000);rec={finish};
+ r.onresult=e=>{txt=[...e.results].map(x=>x[0].transcript).join(' ');if(!over)onText(txt,false);if(e.results[e.results.length-1].isFinal)finish()};
+ r.onerror=e=>{if(over)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){finish(true);toast('Please allow the microphone. '+MICTIP)}else if(!txt&&e.error!=='no-speech'){finish(true);toast(MICTIP)}else finish()};
+ r.onend=()=>finish();
+ try{r.start();onState(true)}catch(e){finish(true);toast(MICTIP)}}
+
+/* ---------- offline conversation engine ---------- */
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9'\- ]+/g,' ').replace(/\s+/g,' ').trim();
+const COMMON=new Set("i i'm i'll i'd you he she it we they my your his her our their the a an is are am was were be have has had do does did will would can could should to in on at for with and but because so this that there not no yes please like want go".split(' '));
+const has=(t,k)=>new RegExp("(?:^|[^a-z0-9'])(?:"+k+")(?=$|[^a-z0-9'])",'i').test(t);
+function same(a,b){const x=norm(a).split(' '),y=norm(b).split(' '),c=[...y];let n=0;for(const w of x){const i=c.indexOf(w);if(i>-1){n++;c.splice(i,1)}}return 2*n/(x.length+y.length)}
+function judge(turn,text,level){const t=norm(text);if(!t)return false;
+ if(turn.s.some(s=>same(s,t)>=.6))return true;
+ if(turn.k&&has(t,turn.k))return true;
+ const w=t.split(' ');return w.length>={A1:3,A2:4,B1:6,B2:7}[level]&&w.filter(x=>COMMON.has(x)).length>=2&&new Set(w).size>w.length/2&&!turn.k}
+function branch(turn,text,i){const t=norm(text);for(const [k,r,go] of turn.r)if(has(t,k))return{r,next:go==null?i+1:go};return{r:turn.d,next:i+1}}
+const slips=text=>{const t=text.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();return MISTAKES.filter(m=>m.rx.test(t))};
+
+/* ---------- pieces ---------- */
+const KILI=`<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M34 84 22 108l14-6 6 6 6-20z" fill="#1F9D6B"/><path d="M50 8c22 0 32 15 32 34 0 28-12 52-34 52S16 78 18 50C19 24 30 8 50 8z" fill="#35B87F"/><path d="M22 54c10-8 24-3 25 12 1 12-7 21-14 23-9-5-13-19-11-35z" fill="#14794F"/><path d="M27 63c6-3 12 0 13 6M29 73c4-2 8 0 9 4" stroke="#35B87F" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M36 53c10 7 27 7 42-1" stroke="#FFB21A" stroke-width="5" fill="none" stroke-linecap="round"/><g class="jaw"><path d="M70 49c7 0 10 3 9 9-6 1-10-3-11-7z" fill="#A82A1E"/></g><path d="M68 32c14-3 24 5 22 20-5-4-13-3-21-2-3-6-4-13-1-18z" fill="#E9483A"/><circle cx="55" cy="33" r="9.5" fill="#fff"/><circle cx="57.500" cy="33" r="5" fill="#12352B"/><circle cx="59" cy="31" r="1.700" fill="#fff"/><path d="M44 9c-2-6 2-8 6-8 0 3 4 2 6 0 3 3 1 8-3 9z" fill="#14794F"/></svg>`;
+const kili=()=>`<div class="kili">${KILI}</div>`;
+const hd=(t,ml,to)=>`<div class="top">${to?`<button class="back" data-go="${to}" aria-label="Back">‹</button>`:''}<div><h1>${t}</h1>${ml?`<div class="ml">${ml}</div>`:''}</div></div>`;
+const item=(e,b,s,r,attr)=>`<button class="item" ${attr}><i>${e}</i><span><b>${b}</b><small>${s}</small></span><em>${r||''}</em></button>`;
+const chips=(list,cur,act)=>`<div class="chips">${list.map(([v,n])=>`<button class="chip" aria-pressed="${v===cur}" data-act="${act}" data-v="${v}">${n}</button>`).join('')}</div>`;
+let view='',S={},navs=[['home','🏠','Home'],['speak','💬','Speak'],['learn','📖','Learn'],['games','🎲','Games'],['me','🙂','Me']];
+function go(v,s){hush();if(rec)rec.finish(true);stopRec();view=v;S=s||{};$('#dock').innerHTML='';document.body.dataset.m=(P()||{}).mode||'t';
+ V[v]();const tab={talk:'speak',talkEnd:'speak',words:'learn',shadow:'learn',mist:'learn',mist1:'learn',stories:'learn',story:'learn',spin:'home'}[v]||(v.startsWith('g_')?'games':v);
+ const hide=['start','level','talk'].includes(v);$('#nav').style.display=hide?'none':'';
+ $('#nav').innerHTML=navs.map(n=>`<button data-go="${n[0]}" ${n[0]===tab?'aria-current="page"':''}><b>${n[1]}</b>${n[2]}</button>`).join('');scrollTo(0,0)}
+/* Generic quiz: qs = [{q(html), o:[text], a:index, say?, why?}] */
+function quiz(o){S.qz={i:0,ok:0,...o};qdraw()}
+function qdraw(){const z=S.qz,q=z.qs[z.i];
+ app.innerHTML=hd(z.title,z.ml,z.back)+`<div class="bar"><i style="width:${z.i/z.qs.length*100}%"></i></div><div class="card" style="margin-top:14px">${q.q}${q.say?`<button class="btn alt" data-act="qsay">🔊 Listen again</button>`:''}</div>
+ ${q.o.map((x,i)=>`<button class="opt" data-act="qpick" data-v="${i}">${esc(x)}</button>`).join('')}<div id="after" aria-live="polite"></div>`;scrollTo(0,0);if(q.say)speak(q.say)}
+
+/* ---------- screens ---------- */
+const V={
+start(){app.innerHTML=`<div class="mid"><div class="kili" style="width:150px;margin:10px auto">${KILI}</div><h1>Hello! I'm Kili.</h1><p class="ml">ഞാൻ കിളി. നമുക്ക് ഇംഗ്ലീഷിൽ സംസാരിക്കാം!</p></div>
+ <div class="card"><label for="nm">Your name · പേര്</label><input id="nm" type="text" maxlength="20" autocomplete="off"><label>Who is learning? · ആരാണ് പഠിക്കുന്നത്?</label>
+ ${item('🎒','Teen','സ്കൂൾ, കൂട്ടുകാർ, കളികൾ','','data-act="mk" data-v="t"')}${item('💼','Adult','ജോലി, യാത്ര, ബിസിനസ്','','data-act="mk" data-v="a"')}</div>
+ <p class="ml mid">പേരും പുരോഗതിയും ഈ ഫോണിൽ മാത്രമേ സൂക്ഷിക്കൂ.</p>${DB.ps.length?'<button class="btn alt" data-go="me">Cancel</button>':'<label class="btn alt mid" style="margin:0">Restore a backup<input type="file" id="imp" accept=".json,application/json" hidden></label>'}`},
+level(){app.innerHTML=hd('Find your level','12 ചെറിയ ചോദ്യങ്ങൾ. അറിയില്ലെങ്കിൽ ഊഹിച്ചാൽ മതി.')+`<button class="btn" data-act="ltest">Start the test · ടെസ്റ്റ് തുടങ്ങാം</button><h2>Or choose it yourself</h2>${[['A1','Beginner','തുടക്കക്കാർ'],['A2','Elementary','ചെറിയ വാചകങ്ങൾ പറയാം'],['B1','Intermediate','അഭിപ്രായം പറയാം'],['B2','Upper intermediate','ഒഴുക്കോടെ സംസാരിക്കാം']].map(l=>item(l[0],l[1],l[2],'',`data-act="setl" data-v="${l[0]}"`)).join('')}`},
+home(){const p=P(),d=today(),due=dueWords().length,nx=nextTalk();const tk=(ok,t,ml)=>`<div class="task ${ok?'done':''}"><b>${ok?'✓':'○'}</b><span>${t} <span class="ml">${ml}</span></span></div>`;
+ app.innerHTML=`<div class="top"><div><h1>${p.av} ${esc(p.name)}</h1><div class="ml">Level ${p.level}</div></div><div class="purse"><span aria-label="${p.streak} day streak">🔥${p.streak}</span><span aria-label="${p.coins} coins">🪙${p.coins}</span></div></div>
+ <div class="hero"><div><h1>${nx.n}</h1><p class="ml">${nx.ml}</p><button class="btn" data-act="talk" data-v="${nx.id}">Start talking</button></div>${kili()}</div>
+ <div class="card"><b>Today's challenge</b><div class="ml">മൂന്നും തീർത്താൽ Lucky Spin!</div>${tk(d.talk>=1,'1 conversation','ഒരു സംഭാഷണം')}${tk(d.word>=5,`5 words (${Math.min(5,d.word)}/5)`,'അഞ്ച് വാക്ക്')}${tk(d.game>=1,'1 game','ഒരു കളി')}
+ <button class="btn" data-go="spin" ${ready()&&!d.spun?'':'disabled'}>${d.spun?'Spin used. Come back tomorrow':'🎡 Lucky Spin'}</button></div>
+ ${item('🗂️','Review words','മറക്കാറായ വാക്കുകൾ',due?due+' ready':'','data-go="words"')}${item('🎙️','Listen and repeat','കേട്ട് അതുപോലെ പറയാം','','data-go="shadow"')}${item('🛠️','Common mistakes','മലയാളികൾക്ക് പതിവായി വരുന്ന തെറ്റുകൾ','','data-go="mist"')}`},
+speak(){const p=P();S.l=S.l||p.level;const ts=TALKS.filter(t=>t.m===p.mode&&t.l===S.l);app.innerHTML=hd('Speak with Kili','ഒരു സംഭാഷണം തിരഞ്ഞെടുക്കൂ')+chips(LV.map(l=>[l,l]),S.l,'flt')+ts.map(t=>item(t.e,t.n,t.ml,p.done[t.id]?'⭐'.repeat(p.done[t.id]):t.t,`data-act="talk" data-v="${t.id}"`)).join('')},
+talk(){const t=S.t;app.innerHTML=`<div class="top"><button class="back" data-go="speak" aria-label="Leave conversation">‹</button><div><b>${t.n}</b><div class="bar"><i id="pb" style="width:0"></i></div></div><div class="kili" style="width:62px">${KILI}</div></div><div id="log" aria-live="polite"></div>`;
+ $('#dock').innerHTML=`<div class="dock"><div><div class="tools"><button data-act="rep">🔁<br>Repeat</button><button data-act="slow">🐢<br>Slow</button><button data-act="hint">💡<br>സൂചന</button><button data-act="samp">✍️<br>Example</button></div><form class="say" id="sf"><button type="button" class="mic" data-act="mic" aria-label="Speak your answer">🎤</button><input type="text" id="in" placeholder="Speak or type" aria-label="Your answer" autocomplete="off" autocapitalize="sentences" enterkeyhint="send"><button class="mic send" aria-label="Send">➤</button></form></div></div>`;
+ ask()},
+talkEnd(){const t=S.t,st=S.st;app.innerHTML=hd('Well done!','സംഭാഷണം പൂർത്തിയായി','speak')+`<div class="card mid"><div class="kili" style="width:110px;margin:auto">${KILI}</div><div class="big" aria-label="${st} stars out of 3">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><p>+${S.coin} coins</p><p class="ml">You spoke ${S.words} English words. ${S.help?`സഹായം ${S.help} തവണ എടുത്തു.`:'സഹായമില്ലാതെ തീർത്തു!'}</p></div>
+ ${S.slip.length?`<h2>Fix these · തിരുത്താം</h2>`+S.slip.map(m=>item('🛠️',m.r,m.ml,'',`data-act="m1" data-v="${m.id}"`)).join(''):''}
+ <h2>Your conversation</h2><div class="card">${S.hist.map(h=>`<p>${h.w==='k'?'🦜':'🙂'} ${esc(h.t)}</p>`).join('')}</div><p class="ml">കിളി പ്രധാന വാക്കുകളും പതിവ് തെറ്റുകളും മാത്രമേ നോക്കൂ; എല്ലാ വ്യാകരണ തെറ്റും കണ്ടുപിടിക്കില്ല.</p><div class="row"><button class="btn alt" data-act="talk" data-v="${t.id}">Try again</button><button class="btn" data-go="speak">Next</button></div>`},
+learn(){const n=dueWords().length;app.innerHTML=hd('Learn','വാക്കുകൾ, ശബ്ദം, കഥകൾ')+item('🗂️','Words','മറക്കുന്നതിന് മുമ്പ് വീണ്ടും ചോദിക്കും',n?n+' ready':'','data-go="words"')+item('🎙️','Listen and repeat','കേട്ട്, പറഞ്ഞ്, താരതമ്യം ചെയ്യാം','','data-go="shadow"')+item('🛠️','Common mistakes','മലയാളികൾക്ക് പതിവായി വരുന്ന തെറ്റുകൾ',Object.keys(P().ok).length+'/'+MISTAKES.length,'data-go="mist"')+item('📚','Stories','കേട്ട് മനസ്സിലാക്കാം','','data-go="stories"')},
+words(){S.q=S.q||[...dueWords(),...newWords()].slice(0,10);S.i=S.i||0;const w=S.q[S.i];
+ if(!w){app.innerHTML=hd('Words','','learn')+`<div class="card mid"><div class="big">🎉</div><p>${S.i?`You reviewed ${S.i} words.`:'No words are ready now.'}</p><p class="ml">ഓർമ്മയുള്ളവ കുറേ ദിവസം കഴിഞ്ഞ്, മറന്നവ ഉടനെ വീണ്ടും വരും.</p></div>${newWords().length||dueWords().length?'<button class="btn" data-go="words">More words</button>':''}<button class="btn alt" data-go="games">Play a game</button>`;return}
+ app.innerHTML=hd('Words',`${S.i+1} / ${S.q.length}`,'learn')+`<div class="card mid"><div class="big">${w.w}</div><button class="link" data-act="ws">🔊 Listen</button>${S.open?`<div class="big" style="font-size:21px">${w.ml}</div><p>${w.ex}</p>`:'<p class="ml">അർത്ഥം ഓർമ്മയുണ്ടോ?</p>'}</div>`+(S.open?`<div class="row"><button class="btn alt" data-act="wr" data-v="0">മറന്നു<br>Forgot</button><button class="btn" data-act="wr" data-v="1">ഓർത്തു<br>I knew it</button></div>`:'<button class="btn" data-act="wo">Show meaning</button>');if(!S.open)speak(w.w)},
+shadow(){const L=SHADOW.filter(x=>x.l===P().level);S.i=(S.i||0)%L.length;S.x=L[S.i];
+ app.innerHTML=hd('Listen and repeat',`${S.i+1} / ${L.length}`,'learn')+`<div class="card"><div class="big" style="font-size:23px">${S.x.en}</div><p class="ml">${S.x.ml}</p><div class="row"><button class="btn alt" data-act="sh" data-v="">🔊 Listen</button><button class="btn alt" data-act="sh" data-v="1">🐢 Slow</button></div></div>
+ <div class="card"><b>1. Record and compare</b><p class="ml">സ്വന്തം ശബ്ദം കേട്ട് താരതമ്യം ചെയ്യൂ. എങ്ങും സൂക്ഷിക്കില്ല.</p><button class="btn" id="rb" data-act="rec">🎙️ Record</button><div id="pl"></div></div>
+ <div class="card"><b>2. Check my words</b><p class="ml">ഏതൊക്കെ വാക്ക് ഫോണിന് മനസ്സിലായി എന്ന് കാണാം.</p><button class="btn alt" id="cb" data-act="chk">🎤 Say it</button><div id="ck" aria-live="polite"></div></div><button class="btn" data-act="shn">Next sentence</button>`},
+mist(){const p=P();app.innerHTML=hd('Common mistakes','മലയാളത്തിൽ ചിന്തിക്കുമ്പോൾ വരുന്ന തെറ്റുകൾ','learn')+[...MISTAKES].sort((a,b)=>(p.err[b.id]||0)-(p.err[a.id]||0)).map(m=>item(p.ok[m.id]?'✅':'🛠️',m.n,p.err[m.id]?`നിങ്ങൾ ${p.err[m.id]} തവണ പറഞ്ഞു`:esc(m.r),'',`data-act="m1" data-v="${m.id}"`)).join('')},
+mist1(){const m=S.x;app.innerHTML=hd(m.n,'','mist')+`<div class="card"><p>❌ <s>${m.w}</s></p><p><b>✅ ${m.r}</b></p><button class="link" data-act="say" data-v="${esc(m.r)}">🔊 Listen</button><p class="ml">${m.ml}</p></div><button class="btn" data-act="mq">Practise</button>`},
+stories(){app.innerHTML=hd('Stories','ആദ്യം കേൾക്കൂ, പിന്നെ വായിക്കൂ','learn')+STORIES.map(s=>item(s.e,s.n,s.ml,s.l,`data-act="st" data-v="${s.id}"`)).join('')},
+story(){const s=S.x;app.innerHTML=hd(s.n,s.ml,'stories')+`<div class="row"><button class="btn alt" data-act="stp" data-v="">🔊 Listen</button><button class="btn alt" data-act="stp" data-v="1">🐢 Slow</button></div>${S.show?`<div class="card" style="margin-top:12px">${s.p.map(x=>`<p>${x}</p>`).join('')}</div>`:'<button class="btn alt" data-act="stt">Show the text</button>'}<button class="btn" data-act="stq">Answer 3 questions</button>`},
+games(){app.innerHTML=hd('Games','കളിച്ച് പഠിക്കാം')+[['g_match','🧩','Word match','വാക്കും അർത്ഥവും ചേർക്കുക'],['g_build','🧱','Sentence builder','വാക്കുകൾ ക്രമത്തിലാക്കുക'],['g_listen','👂','Listening quiz','കേട്ടത് ഏത് വാചകം?'],['g_guess','🔤','Guess the word','അക്ഷരങ്ങൾ ഊഹിക്കുക'],['g_fix','🔎','Find the correct one','ശരിയായ വാചകം കണ്ടെത്തുക']].map(g=>item(g[1],g[2],g[3],'',`data-go="${g[0]}"`)).join('')},
+g_match(){const w=shuf(poolW()).slice(0,5);S={w,left:shuf(w),right:shuf(w),miss:0,n:0};app.innerHTML=hd('Word match','ഒരു വാക്ക്, പിന്നെ അതിന്റെ അർത്ഥം','games')+`<div class="grid">${S.left.map((x,i)=>`<button class="opt" data-act="gm" data-s="l" data-v="${x.w}">${x.w}</button><button class="opt" data-act="gm" data-s="r" data-v="${S.right[i].w}">${S.right[i].ml}</button>`).join('')}</div>`},
+g_build(){if(!S.qs)S={qs:shuf([...SHADOW.filter(x=>x.l===P().level),...poolW().map(w=>({en:w.ex,ml:w.w+' = '+w.ml}))].filter(x=>x.en.split(' ').length<11)).slice(0,5),i:0,ok:0};
+ const x=S.qs[S.i];if(!x)return gEnd(S.ok,S.qs.length,'g_build');S.src=S.src||shuf(x.en.split(' ').map((w,i)=>({w,i})));S.put=S.put||[];
+ app.innerHTML=hd('Sentence builder',`${S.i+1} / ${S.qs.length}`,'games')+`<p>${x.ml}</p><div class="chips slot">${S.put.map((k,n)=>`<button class="chip" data-act="gbx" data-v="${n}">${esc(S.src[k].w)}</button>`).join('')}</div><div class="chips">${S.src.map((k,n)=>S.put.includes(n)?'':`<button class="chip" data-act="gbp" data-v="${n}">${esc(k.w)}</button>`).join('')}</div><div id="after" aria-live="polite">${S.put.length===S.src.length?'<button class="btn" data-act="gbc">Check</button>':''}</div>`},
+g_listen(){const pool=[...SHADOW.map(x=>x.en),...poolW().map(w=>w.ex)];quiz({title:'Listening quiz',ml:'കേട്ട വാചകം തിരഞ്ഞെടുക്കൂ',back:'games',game:'g_listen',qs:shuf(poolW()).slice(0,5).map(w=>{const o=shuf([w.ex,...shuf(pool.filter(x=>x!==w.ex)).sort((a,b)=>Math.abs(a.length-w.ex.length)-Math.abs(b.length-w.ex.length)).slice(0,2)]);return{q:'<b>Which sentence did you hear?</b>',o,a:o.indexOf(w.ex),say:w.ex,why:w.w+' = '+w.ml}})})},
+g_fix(){quiz({title:'Find the correct one',ml:'ശരിയായ വാചകം ഏത്?',back:'games',game:'g_fix',qs:shuf(MISTAKES).slice(0,5).map(m=>{const b=Math.random()<.5,r=b?m.r:m.r2,o=shuf([r,b?m.w:m.w2]);return{q:'<b>Which sentence is correct?</b>',o,a:o.indexOf(r),why:m.ml}})})},
+g_guess(){if(!S.w){S={w:shuf(poolW().filter(x=>/^[a-z]+$/.test(x.w)))[0],hit:[],life:6}}const w=S.w.w,won=[...w].every(c=>S.hit.includes(c)),end=won||S.life<1;
+ app.innerHTML=hd('Guess the word',S.w.ml,'games')+`<div class="card mid"><div class="big" style="letter-spacing:.18em" aria-label="${w.length} letters">${[...w].map(c=>S.hit.includes(c)||end?c:'_').join('')}</div><div aria-label="${S.life} chances left">${'❤️'.repeat(S.life)}${'🤍'.repeat(6-S.life)}</div>${end?`<p>${S.w.ex}</p>`:''}</div>${end?`<p class="mid">${won?'Correct! +10 coins':'Good try. Now you know it.'}</p><button class="btn" data-go="g_guess">Play again</button>`:`<div class="keys">${[...'abcdefghijklmnopqrstuvwxyz'].map(c=>`<button data-act="gg" data-v="${c}" ${S.hit.includes(c)?'disabled':''}>${c}</button>`).join('')}</div>`}`;
+ if(end&&!S.paid){S.paid=1;earn(won?10:2,0,'game');speak(w)}},
+spin(){const d=today();if(!ready()||d.spun)return go('home');app.innerHTML=hd('Lucky Spin','ഇന്നത്തെ പഠനത്തിനുള്ള സമ്മാനം','home')+`<div class="mid"><div class="pin">🔻</div><div class="wheel" id="wh" style="background:conic-gradient(#FFB21A 0 60deg,#7FD3AE 60deg 120deg,#F59A8B 120deg 180deg,#FFD97A 180deg 240deg,#8DB9EE 240deg 300deg,#D7B3EA 300deg)">${PRIZE.map((x,i)=>`<span style="transform:rotate(${i*60+30}deg) translateY(-92px)">${x[0]}</span>`).join('')}</div><button class="btn" data-act="spin">Spin</button><p id="won" aria-live="polite"></p></div>`},
+me(){const p=P(),b=badges(p),known=Object.values(p.srs).filter(x=>x.b>=3).length,w=[-6,-5,-4,-3,-2,-1,0].map(o=>[dkey(o),p.log[dkey(o)]||0]),mx=Math.max(20,...w.map(x=>x[1]));
+ app.innerHTML=hd(`${p.av} ${esc(p.name)}`,`${p.mode==='t'?'Teen':'Adult'}, level ${p.level}`)+`<div class="card"><div class="row mid"><div><div class="big">${Object.keys(p.done).length}</div>talks</div><div><div class="big">${known}</div>words known</div><div><div class="big">${p.stars}</div>stars</div></div></div>
+ <div class="card"><b>This week</b><div class="week" role="img" aria-label="Activity for the last seven days">${w.map(x=>`<div><i style="height:${x[1]/mx*66}px"></i>${'SMTWTFS'[new Date(x[0]+'T12:00').getDay()]}</div>`).join('')}</div></div>
+ <h2>Badges</h2><div class="card g4">${b.map(x=>`<div class="badge ${x[2]?'':'off'}"><i>${x[0]}</i>${x[1]}</div>`).join('')}</div>
+ <h2>Avatars · 🪙${p.coins}</h2><div class="g4">${AV.map(a=>`<button class="av ${p.av===a[0]?'on':''}" data-act="av" data-v="${a[0]}">${a[0]}<small>${p.own.includes(a[0])?(p.av===a[0]?'Using':'Use'):'🪙'+a[1]}</small></button>`).join('')}</div>
+ <h2>Family · കുടുംബാംഗങ്ങൾ</h2>${DB.ps.map(x=>item(x.av,esc(x.name),(x.mode==='t'?'Teen ':'Adult ')+x.level,x.id===p.id?'Now':'Switch',`data-act="sw" data-v="${esc(x.id)}"`)).join('')}<button class="btn alt" data-go="start">＋ Add a person</button>
+ <h2>Settings</h2><div class="card"><label for="ac">Voice accent</label><select id="ac">${[['en-IN','Indian'],['en-GB','British'],['en-US','American']].map(a=>`<option value="${a[0]}" ${p.accent===a[0]?'selected':''}>${a[1]}</option>`).join('')}</select><button class="btn alt" data-go="level">Change level</button><button class="btn alt" data-act="mode">Switch to ${p.mode==='t'?'Adult':'Teen'} mode</button></div>
+ <div class="card"><b>Backup</b><p class="ml">പുതിയ ഫോണിലേക്ക് മാറുമ്പോൾ ഈ ഫയൽ ഉപയോഗിക്കാം. എല്ലാവരുടെയും പുരോഗതി ഇതിലുണ്ടാകും.</p><button class="btn" data-act="exp">Save a backup file</button><label class="btn alt mid" style="margin:10px 0 0">Restore a backup<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
+ <div class="card"><b>Privacy</b><p class="ml">പേരും പുരോഗതിയും ഈ ഫോണിൽ മാത്രം. റെക്കോർഡിങ് സൂക്ഷിക്കില്ല. 🎤 ഉപയോഗിക്കുമ്പോൾ ശബ്ദം എഴുത്താക്കാൻ ഫോൺ അത് Apple/Google-ലേക്ക് അയച്ചേക്കാം.</p></div><button class="btn alt" style="color:var(--hot)" data-act="del">Delete ${esc(p.name)}</button>`}
+};
+const PRIZE=[['10',10],['50',50],['20',20],['100',100],['30',30],['⭐ 5',0,5]];
+const badges=p=>[['🐣','First talk',Object.keys(p.done).length>0],['🗣️','6 talks',Object.keys(p.done).length>5],['🏅','12 talks',Object.keys(p.done).length>11],['🔥','7 days',p.streak>6],['📅','30 days',p.streak>29],['📗','25 words',Object.values(p.srs).filter(x=>x.b>=3).length>24],['🛠️','Mistake fixer',Object.keys(p.ok).length>=MISTAKES.length],['🎲','20 games',p.games>19]];
+
+/* ---------- words: spaced repetition ---------- */
+const GAP=[0,1,3,7,14,30];
+const dueWords=()=>WORDS.filter(w=>{const s=P().srs[w.w];return s&&s.d<=dkey()});
+const newWords=()=>{const i=LV.indexOf(P().level);return WORDS.filter(w=>!P().srs[w.w]&&LV.indexOf(w.l)<=i).sort((a,b)=>LV.indexOf(b.l)-LV.indexOf(a.l))};
+const poolW=()=>WORDS.filter(w=>w.l===P().level);
+const nextTalk=()=>{const p=P(),a=TALKS.filter(t=>t.m===p.mode),i=LV.indexOf(p.level);return a.find(t=>!p.done[t.id]&&LV.indexOf(t.l)>=i)||a.find(t=>!p.done[t.id])||a.filter(t=>t.l===p.level)[new Date().getDate()%3]};
+
+/* ---------- conversation flow ---------- */
+function add(w,t,ml,cls){const d=document.createElement('div');d.className='msg '+(cls||w);d.innerHTML=esc(t)+(ml?`<p class="ml" hidden>${ml}</p><br><button class="link" data-act="tr">മലയാളം</button>`:'');$('#log').append(d);if(!cls)S.hist.push({w,t});requestAnimationFrame(()=>scrollTo({top:document.body.scrollHeight,behavior:'smooth'}))}
+function note(html){const d=document.createElement('div');d.className='msg n';d.innerHTML=html;$('#log').append(d);requestAnimationFrame(()=>scrollTo({top:document.body.scrollHeight,behavior:'smooth'}))}
+function ask(pre){const q=S.t.turns[S.i];S.miss=0;add('k',q.q,q.ml);speak((pre?pre+' ':'')+q.q)}
+function answer(text){text=text.trim();if(!text||S.over)return;const q=S.t.turns[S.i];$('#in').value='';add('u',text);S.words+=text.split(/\s+/).length;
+ for(const m of slips(text))if(!S.slip.includes(m)){S.slip.push(m);P().err[m.id]=(P().err[m.id]||0)+1;note(`🛠️ ❌ ${m.w}<br><b>✅ ${m.r}</b><br><span class="ml">${m.ml}</span>`)}
+ if(!judge(q,text,S.t.l)){S.miss++;if(S.miss<3){S.help++;const ex=q.s[0];note(S.miss===1?`Hmm, I'm not sure I understood.<br><span class="ml">${q.h}</span>`:`Try saying: <b>${esc(ex)}</b>`);speak(S.miss===1?"Sorry, could you say that another way?":'Try saying. '+ex);return}note("Let's go on. <span class='ml'>സാരമില്ല, മുന്നോട്ട് പോകാം.</span>")}
+ const b=branch(q,text,S.i);add('k',b.r);S.i=b.next;$('#pb').style.width=S.i/S.t.turns.length*100+'%';
+ if(S.i<S.t.turns.length)ask(b.r);else{S.over=true;speak(b.r);S.st=S.help<=1?3:S.help<=4?2:1;S.coin=10+S.st*5;const p=P();const old=p.done[S.t.id]||0;p.done[S.t.id]=Math.max(old,S.st);earn(S.coin,Math.max(0,S.st-old),'talk');const s=S;setTimeout(()=>{if(S===s)go('talkEnd',s)},4000)}}
+
+/* ---------- recorder for shadowing (kept in memory only) ---------- */
+let mr=null,url=null,mt;
+function stopRec(){clearTimeout(mt);if(mr){mr.drop=true;try{mr.stop()}catch(e){}mr=null}if(url){URL.revokeObjectURL(url);url=null}}
+async function record(btn){if(mr){mr.stop();return}hush();
+ if(!navigator.mediaDevices||!window.MediaRecorder){toast('This browser cannot record sound.');return}
+ const here=S;let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast('Please allow the microphone in Settings.');return}
+ if(S!==here){st.getTracks().forEach(t=>t.stop());return}
+ const m=mr=new MediaRecorder(st),ch=[];m.ondataavailable=e=>ch.push(e.data);
+ m.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearTimeout(mt);if(m.drop)return;mr=null;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(ch,{type:m.mimeType}));btn.textContent='🎙️ Record again';$('#pl').innerHTML=`<audio controls playsinline src="${url}" style="width:100%;margin-top:12px"></audio>`;if(!S.did){S.did=1;earn(3,0)}};
+ m.start();btn.textContent='⏹ Stop';mt=setTimeout(()=>mr===m&&m.stop(),15000)}
+
+function gEnd(ok,n,again){const c=5+ok*3;P().games++;earn(c,0,'game');app.innerHTML=hd('Finished!','','games')+`<div class="card mid"><div class="big">${ok} / ${n}</div><p>+${c} coins</p></div><button class="btn" data-go="${again}">Play again</button><button class="btn alt" data-go="home">Home</button>`}
+
+/* ---------- taps ---------- */
+const A={
+mk(v){const n=$('#nm').value.trim();if(!n){toast('Please type a name first. പേര് എഴുതൂ.');$('#nm').focus();return}const p=newP(n,v);DB.ps.push(p);DB.cur=p.id;save();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}go('level')},
+setl(v){P().level=v;save();go('home')},
+ltest(){quiz({title:'Level test',ml:'ശരിയായ വാക്ക് തിരഞ്ഞെടുക്കൂ',back:'level',test:[0,0,0,0],qs:PLACEMENT.map(q=>({q:`<div class="big" style="font-size:22px">${q[1]}</div>`,o:q[2],a:q[3],l:q[0]}))})},
+qsay(){speak(S.qz.qs[S.qz.i].say)},
+qpick(v,b){const z=S.qz,q=z.qs[z.i];if(z.lock)return;z.lock=1;const ok=+v===q.a;if(ok)z.ok++;
+ if(z.test){if(ok)z.test[LV.indexOf(q.l)]++;b.classList.add('sel');setTimeout(()=>S.qz===z&&A.qnext(),250);return}
+ document.querySelectorAll('.opt').forEach((x,i)=>i===q.a&&x.classList.add('ok'));if(!ok)b.classList.add('no');
+ $('#after').innerHTML=`<p><b>${ok?'Correct!':'Not this one.'}</b> <span class="ml">${q.why||''}</span></p><button class="btn" data-act="qnext">Next</button>`;$('#after').scrollIntoView({block:'nearest'})},
+qnext(){const z=S.qz;z.lock=0;z.i++;if(z.i<z.qs.length)return qdraw();
+ if(z.test){let i=0;while(i<3&&z.test[i]>=2)i++;P().level=LV[i];save();app.innerHTML=hd('Your level: '+LV[i])+`<div class="card mid"><div class="kili" style="width:120px;margin:auto">${KILI}</div><p>${z.ok} / 12</p><p class="ml">ഇത് ഒരു ഏകദേശ കണക്കാണ്. Me പേജിൽ എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.</p></div><button class="btn" data-go="home">Start learning</button>`;return}
+ if(z.game)return gEnd(z.ok,z.qs.length,z.game);z.end(z.ok)},
+flt(v){S.l=v;V.speak()},
+talk(v){go('talk',{t:TALKS.find(t=>t.id===v),i:0,hist:[],words:0,help:0,slip:[],miss:0})},
+rep(){speak(S.t.turns[Math.min(S.i,S.t.turns.length-1)].q)},slow(){speak(S.t.turns[Math.min(S.i,S.t.turns.length-1)].q,true)},
+hint(){if(S.over)return;S.help++;note('💡 <span class="ml">'+S.t.turns[S.i].h+'</span>')},
+samp(){if(S.over)return;S.help++;const s=S.t.turns[S.i].s;note('✍️ '+s.map(esc).join('<br>✍️ '));speak(s[0])},
+mic(v,b){const here=S;listen((t,fin)=>{if(S!==here)return;$('#in').value=t;if(fin)answer(t)},on=>b.classList.toggle('on',on))},
+tr(v,b){const p=b.parentNode.querySelector('.ml');p.hidden=!p.hidden},
+ws(){speak(S.q[S.i].w+'. '+S.q[S.i].ex)},wo(){S.open=true;V.words();speak(S.q[S.i].ex)},
+wr(v){const w=S.q[S.i],p=P(),s=p.srs[w.w]||{b:0};s.b=+v?Math.min(5,s.b+1):0;s.d=dkey(GAP[s.b]);p.srs[w.w]=s;earn(2,0,'word');S.i++;S.open=false;V.words()},
+sh(v){speak(S.x.en,!!v)},shn(){go('shadow',{i:S.i+1})},rec(v,b){if(rec)rec.finish(true);record(b)},
+chk(v,b){const here=S;if(mr)mr.stop();listen((t,fin)=>{if(S!==here)return;if(!fin){$('#ck').textContent=t;return}const h=norm(t).split(' '),ws=S.x.en.split(' ');let n=0;const out=ws.map(w=>{const i=h.indexOf(norm(w));if(i>-1){h.splice(i,1);n++;return`<b style="color:var(--pri)">${esc(w)}</b>`}return`<u style="color:var(--hot)">${esc(w)}</u>`}).join(' ');$('#ck').innerHTML=`<p style="margin-top:12px">${out}</p><p>${n} of ${ws.length} words understood.</p><p class="ml">ഇത് ഏകദേശ പരിശോധന മാത്രം. അടിവരയിട്ട വാക്കുകൾ ഒന്നുകൂടി കേട്ട് പറയൂ.</p>`;if(!S.chk){S.chk=1;earn(3,0)}},on=>{b.textContent=on?'⏹ Listening…':'🎤 Say it'})},
+say(v){speak(v)},
+m1(v){go('mist1',{x:MISTAKES.find(m=>m.id===v)})},
+mq(){const m=S.x,mk=(r,w)=>{const o=shuf([r,w]);return{q:'<b>Which sentence is correct?</b>',o,a:o.indexOf(r),why:m.ml}};S.qz=null;quiz({title:m.n,back:'mist',qs:[mk(m.r2,m.w2),mk(m.r,m.w)],end(ok){if(ok===2){P().ok[m.id]=1;earn(5,0);toast('Fixed! +5 coins')}go('mist')}})},
+st(v){go('story',{x:STORIES.find(s=>s.id===v)})},stp(v){speak(S.x.p.join(' '),!!v)},stt(){S.show=true;V.story()},
+stq(){hush();const s=S.x;quiz({title:s.n,back:'stories',game:'stories',qs:s.q.map(q=>({q:`<b>${q[0]}</b>`,o:q[1],a:q[2]}))})},
+gm(v,b){if(b.classList.contains('gone'))return;const s=b.dataset.s,o=S.pick;if(!o||o.s===s){if(o)o.b.classList.remove('sel');S.pick={s,v,b};b.classList.add('sel');if(s==='l')speak(v);return}
+ S.pick=null;o.b.classList.remove('sel');if(o.v===v){o.b.classList.add('gone');b.classList.add('gone');if(++S.n===5)gEnd(Math.max(0,5-S.miss),5,'g_match')}else{S.miss++;b.classList.add('no');o.b.classList.add('no');setTimeout(()=>{b.classList.remove('no');o.b.classList.remove('no')},500)}},
+gbp(v){if(S.lock)return;S.put.push(+v);V.g_build()},gbx(v){if(S.lock)return;S.put.splice(+v,1);V.g_build()},
+gbc(){const x=S.qs[S.i],ok=S.put.map(k=>S.src[k].w).join(' ')===x.en;S.lock=1;if(ok)S.ok++;speak(x.en);$('#after').innerHTML=`<p><b>${ok?'Correct!':'The answer is:'}</b> ${ok?'':esc(x.en)}</p><button class="btn" data-act="gbn">Next</button>`},
+gbn(){S.i++;S.src=S.put=null;S.lock=0;V.g_build()},
+gg(v){S.hit.push(v);if(!S.w.w.includes(v))S.life--;const won=[...S.w.w].every(c=>S.hit.includes(c));if(won||S.life<1)P().games++;V.g_guess()},
+spin(v,b){const d=today();if(d.spun||!ready())return;d.spun=true;b.disabled=true;const i=Math.random()*6|0,z=PRIZE[i];P().coins+=z[1];P().stars+=z[2]||0;save();$('#wh').style.transform=`rotate(${1800-(i*60+30)}deg)`;const s=S;setTimeout(()=>{if(S===s)$('#won').innerHTML=`<span class="big">${z[2]?'+5 stars':'+'+z[1]+' coins'}</span>`},3500)},
+av(v){const p=P(),a=AV.find(x=>x[0]===v);if(!p.own.includes(v)){if(p.coins<a[1]){toast(`You need ${a[1]-p.coins} more coins.`);return}p.coins-=a[1];p.own.push(v)}p.av=v;save();const y=scrollY;V.me();scrollTo(0,y)},
+sw(v){DB.cur=v;save();go('home')},mode(){const p=P();p.mode=p.mode==='t'?'a':'t';save();go('home')},
+del(){const p=P();if(!confirm(`Delete ${p.name} and all their progress from this phone? This cannot be undone.`))return;DB.ps=DB.ps.filter(x=>x!==p);DB.cur=DB.ps[0]?DB.ps[0].id:null;save();go(DB.cur?'home':'start')},
+async exp(){const f=new File([JSON.stringify(DB)],`speakup-backup-${dkey()}.json`,{type:'application/json'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-act]');if(!b||b.disabled)return;if(b.dataset.go)go(b.dataset.go);else A[b.dataset.act](b.dataset.v,b)});
+document.addEventListener('submit',e=>{e.preventDefault();if(rec){const t=$('#in').value;rec.finish(true);$('#in').value=t}answer($('#in').value)});
+document.addEventListener('change',async e=>{if(e.target.id==='ac'){P().accent=e.target.value;save();speak('Hello! This is my voice.')}
+ if(e.target.id==='imp'){const f=e.target.files[0];e.target.value='';if(!f)return;let ps;try{const d=JSON.parse(await f.text());ps=d.ps.filter(validP).map(p=>({...fix(p),id:p.id}));if(!ps.length)throw 0}catch(x){toast('That is not a SpeakUp backup file.');return}
+  if(DB.ps.length&&!confirm(`Restore ${ps.length} ${ps.length===1?'person':'people'} from this file? People already here with the same profile will be replaced.`))return;
+  DB.ps=[...DB.ps.filter(x=>!ps.some(y=>y.id===x.id)),...ps];DB.cur=ps[0].id;save();go('home');toast('Backup restored.')}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();if(rec)rec.finish(true)}});
+window.speechSynthesis&&speechSynthesis.getVoices();
+load();if(!P()&&DB.ps[0])DB.cur=DB.ps[0].id;go(P()?'home':'start');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
